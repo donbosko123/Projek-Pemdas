@@ -8,7 +8,7 @@ import pygame
 pygame.init()
 
 # 2. Konfigurasi Layar Utama
-screen = pygame.display.set_mode((config.WIDTH, config.HEIGHT))
+screen = pygame.display.set_mode((config.WIDTH, config.HEIGHT), pygame.RESIZABLE | pygame.SCALED)
 pygame.display.set_caption("Math Disco")
 
 font_raksasa = pygame.font.SysFont("Arial", 92, bold=True)

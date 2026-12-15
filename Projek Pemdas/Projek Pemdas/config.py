@@ -1,6 +1,6 @@
 # config.py - Pusat Pengaturan & Konstanta Permainan
 
-WIDTH, HEIGHT = 800, 560
+WIDTH, HEIGHT = 1200, 600
 FPS = 60
 
 # Pengaturan Gameplay 1 Player
