@@ -12,6 +12,7 @@ screen = pygame.display.set_mode((config.WIDTH, config.HEIGHT))
 pygame.display.set_caption("Math Disco")
 
 font_raksasa = pygame.font.SysFont("Arial", 92, bold=True)
+font_judul_menu = pygame.font.SysFont("Arial", 76, bold=True)
 font_besar = pygame.font.SysFont("Arial", 48, bold=True)
 font_sedang = pygame.font.SysFont("Arial", 28, bold=True)
 font_kecil = pygame.font.SysFont("Arial", 20)
@@ -53,15 +54,15 @@ partikel = [
     for _ in range(28)
 ]
 
-# 4. Definisi Tombol & Kotak Input
-btn_lb = pygame.Rect(
-    config.WIDTH // 2 - 140, config.HEIGHT - 100, 280, 50
-)
+# 4. Definisi Tombol & Kotak Input (Posisi tombol menu disesuaikan)
 btn_satu_pemain = pygame.Rect(
-    config.WIDTH // 2 - 260, config.HEIGHT // 2 - 10, 240, 58
+    config.WIDTH // 2 - 255, 310, 235, 62
 )
 btn_dua_pemain = pygame.Rect(
-    config.WIDTH // 2 + 20, config.HEIGHT // 2 - 10, 240, 58
+    config.WIDTH // 2 + 20, 310, 235, 62
+)
+btn_lb = pygame.Rect(
+    config.WIDTH // 2 - 155, 398, 310, 50
 )
 box_nama = pygame.Rect(
     config.WIDTH // 2 - 180, config.HEIGHT // 2 - 85, 360, 52
@@ -170,6 +171,7 @@ while running:
     if event.type == pygame.MOUSEBUTTONDOWN:
       if state != "MENU" and btn_kembali.collidepoint(event.pos):
         audio.sfx_klik.play()
+        leaderboard = game_logic.muat_leaderboard()
         state = "MENU"
         continue
 
@@ -311,37 +313,55 @@ while running:
     screen.blit(hud, hud.get_rect(center=(config.WIDTH // 2, 32)))
 
   if state == "MENU":
-    judul = font_besar.render("PERHITUNGAN CEPAT", True, (241, 196, 15))
+    # 1. Teks TOP SCORE di bagian atas tengah
+    top_score = leaderboard[0]["skor"] if len(leaderboard) > 0 else 0
+    txt_top = font_kecil.render(
+        f"TOP SCORE: {top_score}", True, (0, 200, 200)
+    )
+    screen.blit(txt_top, txt_top.get_rect(center=(config.WIDTH // 2, 58)))
+
+    # 2. Judul Besar MATH DISCO
+    judul = font_judul_menu.render("MATH DISCO", True, (241, 196, 15))
     screen.blit(
         judul,
-        judul.get_rect(center=(config.WIDTH // 2, config.HEIGHT // 2 - 120)),
+        judul.get_rect(center=(config.WIDTH // 2, 175)),
     )
 
-    sub = font_kecil.render(
-        "Hitung Cepat Angka yang Berkedip!", True, (0, 255, 255)
-    )
+    # 3. Subjudul PILIH MODE BERMAIN
+    sub = font_sedang.render("PILIH MODE BERMAIN", True, (255, 255, 255))
     screen.blit(
-        sub, sub.get_rect(center=(config.WIDTH // 2, config.HEIGHT // 2 - 55))
+        sub, sub.get_rect(center=(config.WIDTH // 2, 255))
     )
 
-    for tombol, label in [
-        (btn_satu_pemain, "1 PLAYER"),
-        (btn_dua_pemain, "2 PLAYER"),
-    ]:
-      warna = (
-          (52, 152, 219)
-          if tombol.collidepoint(posisi_mouse)
-          else (41, 128, 185)
-      )
-      pygame.draw.rect(screen, warna, tombol, border_radius=12)
-      pygame.draw.rect(
-          screen, (255, 255, 255), tombol, width=2, border_radius=12
-      )
-      txt_mode = font_sedang.render(label, True, (255, 255, 255))
-      screen.blit(txt_mode, txt_mode.get_rect(center=tombol.center))
+    # 4. Tombol 1 PLAYER (Biru)
+    w_1p = (
+        (52, 152, 219)
+        if btn_satu_pemain.collidepoint(posisi_mouse)
+        else (36, 123, 180)
+    )
+    pygame.draw.rect(screen, w_1p, btn_satu_pemain, border_radius=14)
+    pygame.draw.rect(
+        screen, (255, 255, 255), btn_satu_pemain, width=2, border_radius=14
+    )
+    txt_1p = font_sedang.render("1 PLAYER", True, (255, 255, 255))
+    screen.blit(txt_1p, txt_1p.get_rect(center=btn_satu_pemain.center))
 
+    # 5. Tombol 2 PLAYERS (Magenta / Ungu Kemerahan)
+    w_2p = (
+        (210, 50, 145)
+        if btn_dua_pemain.collidepoint(posisi_mouse)
+        else (176, 30, 118)
+    )
+    pygame.draw.rect(screen, w_2p, btn_dua_pemain, border_radius=14)
+    pygame.draw.rect(
+        screen, (255, 255, 255), btn_dua_pemain, width=2, border_radius=14
+    )
+    txt_2p = font_sedang.render("2 PLAYERS", True, (255, 255, 255))
+    screen.blit(txt_2p, txt_2p.get_rect(center=btn_dua_pemain.center))
+
+    # 6. Tombol LEADERBOARD TOP 5 (Oranye)
     w_lb = (
-        (243, 156, 18) if btn_lb.collidepoint(posisi_mouse) else (211, 84, 0)
+        (235, 115, 20) if btn_lb.collidepoint(posisi_mouse) else (204, 85, 0)
     )
     pygame.draw.rect(screen, w_lb, btn_lb, border_radius=12)
     pygame.draw.rect(screen, (255, 255, 255), btn_lb, width=2, border_radius=12)
